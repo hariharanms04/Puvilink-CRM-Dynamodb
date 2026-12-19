@@ -1,0 +1,178 @@
+service: puvilink-crm-backend
+
+frameworkVersion: "3"
+
+provider:
+  name: aws
+  runtime: nodejs20.x
+  region: ap-southeast-2
+  stage: dev
+
+  iam:
+    role:
+      statements:
+        - Effect: Allow
+          Action:
+            - dynamodb:PutItem
+            - dynamodb:GetItem
+            - dynamodb:Scan
+            - dynamodb:UpdateItem
+            - dynamodb:DeleteItem
+          Resource:
+            - arn:aws:dynamodb:ap-southeast-2:*:table/Enquiry
+            - arn:aws:dynamodb:ap-southeast-2:*:table/Customer
+            - arn:aws:dynamodb:ap-southeast-2:*:table/Quotation
+            - arn:aws:dynamodb:ap-southeast-2:*:table/Invoice
+
+functions:
+
+  # ENQUIRY
+
+  createEnquiry:
+    handler: src/lambdas/enquiry/create.handler
+    events:
+      - httpApi:
+          path: /enquiries
+          method: POST
+
+  getAllEnquiries:
+    handler: src/lambdas/enquiry/getAll.handler
+    events:
+      - httpApi:
+          path: /enquiries
+          method: GET
+
+  getEnquiryById:
+    handler: src/lambdas/enquiry/getById.handler
+    events:
+      - httpApi:
+          path: /enquiries/{enquiry_no}
+          method: GET
+
+  updateEnquiry:
+    handler: src/lambdas/enquiry/update.handler
+    events:
+      - httpApi:
+          path: /enquiries/{enquiry_no}
+          method: PUT
+
+  deleteEnquiry:
+    handler: src/lambdas/enquiry/delete.handler
+    events:
+      - httpApi:
+          path: /enquiries/{enquiry_no}
+          method: DELETE
+
+
+  # CUSTOMER
+
+  createCustomer:
+    handler: src/lambdas/customer/create.handler
+    events:
+      - httpApi:
+          path: /customers
+          method: POST
+
+  getAllCustomers:
+    handler: src/lambdas/customer/getAll.handler
+    events:
+      - httpApi:
+          path: /customers
+          method: GET
+
+  getCustomerById:
+    handler: src/lambdas/customer/getById.handler
+    events:
+      - httpApi:
+          path: /customers/{customer_code}
+          method: GET
+
+  updateCustomer:
+    handler: src/lambdas/customer/update.handler
+    events:
+      - httpApi:
+          path: /customers/{customer_code}
+          method: PUT
+
+  deleteCustomer:
+    handler: src/lambdas/customer/delete.handler
+    events:
+      - httpApi:
+          path: /customers/{customer_code}
+          method: DELETE
+
+
+  # QUOTATION
+
+  createQuotation:
+    handler: src/lambdas/quotation/create.handler
+    events:
+      - httpApi:
+          path: /quotations
+          method: POST
+
+  getAllQuotations:
+    handler: src/lambdas/quotation/getAll.handler
+    events:
+      - httpApi:
+          path: /quotations
+          method: GET
+
+  getQuotationById:
+    handler: src/lambdas/quotation/getById.handler
+    events:
+      - httpApi:
+          path: /quotations/{quotation_no}
+          method: GET
+
+  updateQuotation:
+    handler: src/lambdas/quotation/update.handler
+    events:
+      - httpApi:
+          path: /quotations/{quotation_no}
+          method: PUT
+
+  deleteQuotation:
+    handler: src/lambdas/quotation/delete.handler
+    events:
+      - httpApi:
+          path: /quotations/{quotation_no}
+          method: DELETE
+
+
+  # INVOICE
+
+  createInvoice:
+    handler: src/lambdas/invoice/create.handler
+    events:
+      - httpApi:
+          path: /invoices
+          method: POST
+
+  getAllInvoices:
+    handler: src/lambdas/invoice/getAll.handler
+    events:
+      - httpApi:
+          path: /invoices
+          method: GET
+
+  getInvoiceById:
+    handler: src/lambdas/invoice/getById.handler
+    events:
+      - httpApi:
+          path: /invoices/{invoice_no}
+          method: GET
+
+  updateInvoice:
+    handler: src/lambdas/invoice/update.handler
+    events:
+      - httpApi:
+          path: /invoices/{invoice_no}
+          method: PUT
+
+  deleteInvoice:
+    handler: src/lambdas/invoice/delete.handler
+    events:
+      - httpApi:
+          path: /invoices/{invoice_no}
+          method: DELETE

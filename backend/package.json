@@ -1,0 +1,16 @@
+{
+  "name": "puvilink-crm-aws-backend",
+  "version": "1.0.0",
+  "description": "Puvilink CRM backend using AWS Lambda and DynamoDB",
+  "scripts": {
+    "deploy": "serverless deploy",
+    "remove": "serverless remove"
+  },
+  "dependencies": {
+    "@aws-sdk/client-dynamodb": "^3.800.0",
+    "@aws-sdk/lib-dynamodb": "^3.800.0"
+  },
+  "devDependencies": {
+    "serverless": "^3.40.0"
+  }
+}

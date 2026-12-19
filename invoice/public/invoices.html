@@ -1,0 +1,44 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invoice List</title>
+</head>
+
+<body>
+
+    <h1>Invoice List</h1>
+
+    <button onclick="window.location.href='/invoice/invoice.html'">
+        Create Invoice
+    </button>
+
+    <hr>
+
+    <table width="100%" border="1" cellpadding="10" cellspacing="0">
+
+        <thead>
+            <tr>
+                <th>Invoice No</th>
+                <th>Invoice Date</th>
+                <th>Customer Name</th>
+                <th>Customer Contact</th>
+                <th>Customer Mail</th>
+                <th>GSTIN</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody id="invoiceTableBody">
+        </tbody>
+
+    </table>
+
+    <script src="/invoice/invoices.js"></script>
+
+</body>
+
+</html>

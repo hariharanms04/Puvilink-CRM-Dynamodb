@@ -1,0 +1,21 @@
+# Node dependencies
+node_modules/
+**/node_modules/
+
+# Environment variables and secrets
+.env
+**/.env
+
+# Database files
+db.json
+**/db.json
+
+# Deployment platforms
+.vercel/
+
+# Serverless generated files
+backend/.serverless/
+backend/.serverless_plugins/
+
+# Logs
+*.log
